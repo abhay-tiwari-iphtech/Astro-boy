@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <section>
+    <nav>
+        <div class="title">
+            Astro boy
+        </div>
+        <div class="navigations">
+            <a href="home">Home</a>
+            <a href="about">About</a>
+            <a href="contact">Contact</a>
+        </div>
+    </nav>
+    <main>
+        <h2>This is a heading</h2>
+        <p>Hello everyone! this is the paragraph of my website</p>
+        <div class="imageSection"><img src="./astro.jpg" alt="image"></div>
+        <button id="welcomeBtn">Click me</button>
+        <form id="form">
+            <input type="text" id="name" placeholder="Enter your name">
+            <br><br>
+            <input type="email" id="email" placeholder="Enter your email">
+            <br><br>
+            <button type="submit">Submit</button>
+        </form>
+        <p id="msg"></p>
+        <div class="counter">
+            <h2 id="count">0</h2>
+            <button onclick="increase()">+</button>
+            <button onclick="decrease()">-</button>
+        </div>
+        
+    </main>
+    </section>
+    <footer>This is footer</footer>
+    <script>
+        const button = document.getElementById("welcomeBtn");
+        button.addEventListener("click", function(){
+            alert("Welcome!");
+            document.body.style.backgroundColor = '#C8C5D1';
+        })
+        document.getElementById("form").addEventListener("submit", function(e){
+            e.preventDefault();
+            var name =document.getElementById("name").value;
+            var email =document.getElementById("email").value;
+            if(name ==="" || email ===""){
+                document.getElementById("msg").innerText="Please fill all fields!";
+                document.getElementById("msg").style.color="red";
+            }
+            else{
+                document.getElementById("msg").innerText="form submited sucessfully!";
+                document.getElementById("msg").style.color="green";
+            }
+        })
+        var count =0;
+        function increase(){
+            count++;
+            document.getElementById("count").innerText=count;
+        }
+        function decrease(){
+            count--;
+            document.getElementById("count").innerText=count;
+        }
+    </script>
+    <script></script>
+</body>
+</html>
